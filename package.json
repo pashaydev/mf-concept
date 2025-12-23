@@ -1,0 +1,22 @@
+{
+  "name": "ibms-microfrontends",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IBMS Microfrontends Application using Module Federation",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix mf-core && npm install --prefix mf-cases && npm install --prefix mf-maps && npm install --prefix mf-midlsearch",
+    "dev": "concurrently \"npm run dev:cases\" \"npm run dev:maps\" \"npm run dev:search\" \"npm run dev:core\"",
+    "dev:core": "npm run dev --prefix mf-core",
+    "dev:cases": "npm run dev --prefix mf-cases",
+    "dev:maps": "npm run dev --prefix mf-maps",
+    "dev:search": "npm run dev --prefix mf-midlsearch",
+    "build": "npm run build:cases && npm run build:maps && npm run build:search && npm run build:core",
+    "build:core": "npm run build --prefix mf-core",
+    "build:cases": "npm run build --prefix mf-cases",
+    "build:maps": "npm run build --prefix mf-maps",
+    "build:search": "npm run build --prefix mf-midlsearch"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
